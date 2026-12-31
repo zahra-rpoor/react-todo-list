@@ -1,6 +1,6 @@
 import "./App.css"
 import TodoItem from "./components/TodoItem"
-import {useState} from 'react'
+import {useState, useEffect } from 'react'
 
 function App() {
   
@@ -9,7 +9,14 @@ function App() {
   // adding useStates
   const [task, setTask] = useState("")
 
-  const [tasks, setTasks] = useState([])
+const [tasks, setTasks] = useState(() => {
+  const savedTasks = localStorage.getItem("tasks")
+
+  return savedTasks ? JSON.parse(savedTasks) : []
+})
+useEffect(() => {
+  localStorage.setItem("tasks", JSON.stringify(tasks))
+}, [tasks])
 
   const [filter, setFilter] = useState("all")
 
@@ -84,21 +91,37 @@ const filteredTasks = tasks.filter((task) => {
        </div>
     
     {/* adding 3 buttons all, completed, pending*/}
-    <div className="filters">
-  <button onClick={() => setFilter("all")}>All</button>
+   <div className="filters">
+  <button
+    className={filter === "all" ? "active" : ""}
+    onClick={() => setFilter("all")}
+  >
+    All
+  </button>
 
-  <button onClick={() => setFilter("completed")}>
+  <button
+    className={filter === "completed" ? "active" : ""}
+    onClick={() => setFilter("completed")}
+  >
     Completed
   </button>
 
-  <button onClick={() => setFilter("pending")}>
+  <button
+    className={filter === "pending" ? "active" : ""}
+    onClick={() => setFilter("pending")}
+  >
     Pending
   </button>
 </div>
 
 <div className="todo-list">
   {filteredTasks.length === 0 ? (
-    <p>No tasks found.</p>
+    <p>No more task to do!
+   
+ 
+  Go and take a rest. You've done an amazing job!
+
+    </p>
   ) : (
     filteredTasks.map((task) => (
       // props

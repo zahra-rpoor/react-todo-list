@@ -1,0 +1,153 @@
+/* input section */
+.todo-input{
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+
+}
+body {
+  margin: 0;
+  background-color: rgb(195, 224, 234);
+  font-family: Arial, sans-serif;
+}
+
+.todo-input input{
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #0c9ebb;
+  box-shadow: 0 2px 5px rgba(12, 158, 187, 0.12);
+ 
+    border-radius: 8px;
+    outline: none;
+    font-size: 15px;
+}
+.todo-input input:focus {
+  border-color: #30b1d5;
+ 
+    box-shadow: 0 0 0 3px rgba(48, 177, 213, 0.15);
+}
+
+.todo-input button{
+    padding: 12px 20px;
+    background-color:  #f8f0f4;
+     color: #0c9ebb;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+.todo-input button:hover {
+  background-color: #dbbdcb;
+  box-shadow: 2px 2px 4px;
+  
+}
+
+
+
+/* Filter buttons */
+.filters {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.filters button {
+  flex: 1;
+  padding: 10px;
+  background-color: #f8f0f4;
+  color: #765568;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.2s ease;
+}
+
+.filters button:hover {
+ background-color: #d8edf7;}
+
+
+/* task itmes
+ */
+ /* Todo list */
+.todo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Individual task */
+.todo-list > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px;
+  background-color: #f4fbfe;
+  border: 1px solid #cce7f1;
+  border-radius: 8px;
+}
+
+/* Delete button */
+.todo-list button {
+  padding: 7px 12px;
+  background-color:#68bef4;
+  color: #e8e3e6;
+  
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.todo-list button:hover {
+     background-color: #399edb;
+ 
+}
+
+
+/* Empty state */
+.todo-list p {
+  text-align: center;
+  color: #987d8c;
+  padding: 20px;
+  background-color: #fff8fb;
+  border-radius: 8px;
+}
+
+.filters button.active {
+  background-color: #68bef4;
+  color: #27647a;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Responsive design */
+@media (max-width: 500px) {
+  .todo-container {
+    margin: 20px 12px;
+    padding: 20px;
+  }
+
+  .todo-container h1 {
+    font-size: 22px;
+  }
+
+  .todo-input button {
+    padding: 12px;
+  }
+
+  .filters {
+    gap: 6px;
+  }
+}
