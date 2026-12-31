@@ -1,7 +1,11 @@
 import "./App.css"
+import TodoItem from "./components/TodoItem"
 import {useState} from 'react'
 
 function App() {
+  
+
+
   // adding useStates
   const [task, setTask] = useState("")
 
@@ -67,6 +71,7 @@ const filteredTasks = tasks.filter((task) => {
   return (
     <>
    
+   
     <div className="todo-container" >
        <h1>My ToDO List For Today</h1>
        <div className="todo-input">
@@ -91,37 +96,23 @@ const filteredTasks = tasks.filter((task) => {
   </button>
 </div>
 
-
-       <div className="todo-list">
-
-   {/* displaying the tasks  */}
-   {filteredTasks.length === 0 ? (
-  <p>No tasks found.</p>
-) : (
-       filteredTasks.map((task) => (
-      <div key={task.id}
-      onClick={()=> toggleTask(task.id)}
-      style={{
-     textDecoration: task.completed ? "line-through" : "none"
-}}>
-    
-      {task.text}
-
-      {/* delte task button */}
-
-      <button
-       onClick={(event) => {
-       event.stopPropagation()
-       deleteTask(task.id)
-        }}>
-       Delete
-      </button>
-    </div>
-  ))
-)}
-
-
+<div className="todo-list">
+  {filteredTasks.length === 0 ? (
+    <p>No tasks found.</p>
+  ) : (
+    filteredTasks.map((task) => (
+      // props
+      <TodoItem
+        key={task.id}
+        task={task}
+        onToggle = {toggleTask}
+        onDelete={deleteTask}
+      />
+    ))
+  )}
 </div>
+      
+
 
 
 
