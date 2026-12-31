@@ -3,17 +3,40 @@ import {useState} from 'react'
 
 function App() {
   const [task, setTask] = useState("")
-  // adding task
+  // adding tasks
   const [tasks, setTasks] = useState([])
+
+
+
 
   // add tasks function
   function addTask(){
     if (task.trim() === "") return
 
-    setTasks([...tasks, task])
+    const newTask = {
+      id: crypto.randomUUID(),
+      text: task.trim(), 
+      completed: false
+
+    }
+    setTasks([...tasks, newTask])
     setTask("")
+
   }
 
+  // completing a task function
+  function toggleTask(id){
+    const updatedTasks = tasks.map((task) => {
+      if (task.id === id){
+        return { ...task, completed: !task.completed}
+      }
+
+      return task
+    })
+
+    setTasks(updatedTasks)
+
+  }
 
  
 
@@ -30,13 +53,21 @@ function App() {
 
         <button onClick={addTask}> Add task</button>
        </div>
-
+    
        <div className="todo-list">
-  {tasks.map((task, index) => (
-    <div key={index}>
-      {task}
+        {/* displaying the tasks  */}
+  {tasks.map((task) => (
+    <div key={task.id}
+    onClick={()=> toggleTask(task.id)}
+    style={{
+  textDecoration: task.completed ? "line-through" : "none"
+}}
+    >
+      {task.text}
     </div>
   ))}
+
+
 </div>
 
 
